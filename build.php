@@ -1,0 +1,24 @@
+<?php
+include_once "./builder.php";
+$Bulder = new Builder("InventoryType");
+$Bulder->Attach("Name", "string");
+$Bulder->GenerateMVC();
+$Bulder = new Builder("Inventory");
+$Bulder->Attach("TypeId", "int", new ForeignKey("InventoryType", "Id", "Id"));
+$Bulder->Attach("Stock", "int");
+$Bulder->Attach("StoreNumber", "int");
+$Bulder->GenerateMVC();
+$Bulder = new Builder("InventoryValues");
+$Bulder->Attach("InventoryTypeId", "int", new ForeignKey("InventoryType", "Id", "Id"));
+$Bulder->Attach("Name", "string");
+$Bulder->Attach("Type", "string");
+$Bulder->GenerateMVC();
+$Bulder = new Builder("InventoryData");
+$Bulder->Attach("InventoryValueId", "int", new ForeignKey("InventoryValues", "Id", "Id"));
+$Bulder->Attach("InventoryId", "int", new ForeignKey("Inventory", "Id", "Id"));
+$Bulder->Attach("Data", "string");
+$Bulder->GenerateMVC();
+$Bulder = new Builder("InventoryForeignKey");
+$Bulder->Attach("InventoryValueId", "int", new ForeignKey("InventoryValues", "Id", "Id"));
+$Bulder->Attach("Value", "string");
+$Bulder->GenerateMVC();
